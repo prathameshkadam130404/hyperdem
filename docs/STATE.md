@@ -3,7 +3,7 @@
 - **Current Phase**: Phase 1 (`v0.1.0`) Complete — Repository, D-Drive Isolation, DEM Compiler, `sinter` Contract & CI Foundation
 - **Active Milestone**: `M1 / v0.1.0` (awaiting spec lock to start `M2 / v0.2.0`)
 - **Last Updated**: `2026-12-03`
-- **Active Branch / Commit**: `main` *(initializing git & GitHub remote)*
+- **Active Branch / Commit**: `main` @ `0e0d0ee` (`https://github.com/prathameshkadam130404/hyperdem`)
 - **Hardware & Storage**: RTX 4050 Laptop (6 GB VRAM), i7 CPU, 16 GB RAM, Win64 Python `3.13.0` | C: `17.84 GB` free, D: `90.13 GB` free (caches & `.venv` isolated on `D:\QMLA\`)
 
 ---
