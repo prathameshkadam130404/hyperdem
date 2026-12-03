@@ -1,13 +1,17 @@
 cff-version: 1.2.0
-title: "hyperdem: DEM-Native Two-Stream Bidirectional Tripartite GNN Decoder for Stim & Sinter"
-message: "If you use hyperdem in research or engineering benchmarks, please cite it using this metadata."
+title: >-
+  hyperdem: DEM-Native Two-Stream Bidirectional Tripartite GNN Decoder for Stim
+  & Sinter
+message: >-
+  If you use hyperdem in research or engineering benchmarks, please cite it
+  using this metadata.
 type: software
 authors:
   - given-names: Prathamesh
     family-names: Kadam
     email: prathamesh.k2004@gmail.com
-version: 0.1.0
-date-released: "2026-12-03"
+version: 0.1.1
+date-released: 0.1.1
 license: Apache-2.0
 keywords:
   - quantum error correction
