@@ -1,0 +1,42 @@
+site_name: hyperdem
+site_description: DEM-Native Two-Stream Bidirectional Tripartite GNN Decoder for Stim & Sinter
+repo_url: https://github.com/prathameshkadam130404/hyperdem
+repo_name: prathameshkadam130404/hyperdem
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_source: true
+            show_root_heading: true
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - tables
+
+nav:
+  - Home: index.md
+  - Architecture: architecture/system-overview.md
+  - Specifications:
+      - Model Spec: specs/model-spec.md
+      - Theorem Spec: specs/theorem-spec.md
+      - Benchmark Protocol: specs/benchmark-protocol.md
+      - Go/No-Go Gates: specs/go-no-go-gates.md
+  - ADRs: adr/INDEX.md
+  - API Reference: api/index.md

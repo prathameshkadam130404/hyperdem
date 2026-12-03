@@ -1,0 +1,24 @@
+name: Architecture Decision Record (ADR) Proposal
+description: Propose a new architectural decision or document a rejected design
+title: "[ADR]: "
+labels: ["architecture", "triage"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context & Problem Statement
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Considered Options & Trade-offs
+    validations:
+      required: true
+  - type: textarea
+    id: confirmation
+    attributes:
+      label: Automated Confirmation Test / Gate
+      description: Which pytest test or benchmark verifies this decision?
+    validations:
+      required: true

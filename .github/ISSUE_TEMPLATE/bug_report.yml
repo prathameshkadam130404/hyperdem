@@ -1,0 +1,41 @@
+name: Bug Report
+description: Report a bug in hyperdem, DEM compilation, or sinter integration
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Description
+      description: Clear description of the unexpected behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Windows 11 / 10 (64-bit)
+        - Linux (Ubuntu / Debian / RHEL)
+        - macOS (Apple Silicon)
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Python, PyTorch, Stim & Sinter Versions
+      placeholder: "Python 3.13.0, torch 2.7.0+cu128, stim 1.16.0, sinter 1.16.0"
+    validations:
+      required: true
+  - type: input
+    id: hashes
+    attributes:
+      label: DEM / Config Hashes & Seed (if applicable)
+      placeholder: "dem_topology_sha256: ..., seed: 42"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal Reproducible Example & Traceback
+      render: python
+    validations:
+      required: true

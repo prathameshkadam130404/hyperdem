@@ -1,0 +1,158 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hyperdem"
+version = "0.1.0"
+description = "Pure-PyTorch DEM-native Two-Stream Bidirectional Tripartite GNN sinter.Decoder for circuit-level qLDPC and hyperedge QEC"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.14"
+authors = [
+    { name = "Prathamesh Kadam", email = "prathamesh.k2004@gmail.com" },
+]
+keywords = [
+    "quantum-error-correction",
+    "qldpc",
+    "stim",
+    "sinter",
+    "graph-neural-networks",
+    "pytorch",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "stim>=1.16.0",
+    "sinter>=1.16.0",
+    "safetensors>=0.4.5",
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0",
+    "typer>=0.15.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/prathameshkadam130404/hyperdem"
+Repository = "https://github.com/prathameshkadam130404/hyperdem"
+Issues = "https://github.com/prathameshkadam130404/hyperdem/issues"
+
+[project.scripts]
+hyperdem = "hyperdem.cli.app:app"
+
+[project.optional-dependencies]
+cpu = ["torch>=2.7.0"]
+cu128 = ["torch>=2.7.0"]
+hub = ["huggingface-hub>=0.28.0"]
+baselines = [
+    "pymatching>=2.3.1",
+    "ldpc>=2.4.1",
+    "stimbposd>=0.2.0",
+]
+baselines-unix = [
+    "tesseract-decoder; sys_platform != 'win32'",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "pytest-xdist>=3.6",
+    "hypothesis>=6.120",
+    "ruff>=0.9",
+    "mypy>=1.14",
+    "types-PyYAML>=6.0",
+    "pre-commit>=4.0",
+]
+docs = [
+    "mkdocs-material>=9.6",
+    "mkdocstrings[python]>=0.28",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hyperdem"]
+
+[tool.uv]
+conflicts = [
+    [{ extra = "cpu" }, { extra = "cu128" }],
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", extra = "cpu" },
+    { index = "pytorch-cu128", extra = "cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests", "scripts"]
+extend-exclude = [".cache", ".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "NPY", "PT", "RUF", "S", "D"]
+ignore = ["D100", "D104", "D105", "D107", "D203", "D213"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "PT011"]
+"scripts/**" = ["S101", "S603", "D"]
+".agents/**" = ["S101", "S603", "D"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+exclude = ["^build/", "^dist/", "^\\.cache/", "^\\.venv/"]
+
+[[tool.mypy.overrides]]
+module = [
+    "stim.*",
+    "sinter.*",
+    "pymatching.*",
+    "ldpc.*",
+    "stimbposd.*",
+    "safetensors.*",
+    "huggingface_hub.*",
+    "scipy.*",
+]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config -m 'not gpu and not slow'"
+markers = [
+    "unit: Fast isolated CPU unit tests (<100ms each)",
+    "integration: Multi-component end-to-end tests (CPU smoke pipelines)",
+    "theorem: Executable mathematical theorem and invariant verification tests",
+    "gpu: Requires CUDA GPU (skipped in default CPU CI)",
+    "slow: Long-running tests (>10s) or large Hypothesis/Monte Carlo sweeps",
+]

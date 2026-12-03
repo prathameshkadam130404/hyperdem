@@ -1,0 +1,24 @@
+run_name: rsc_d3_smoke
+seed: 42
+model:
+  architecture: prior_baseline
+  hidden_detector_dim: 32
+  hidden_fault_dim: 16
+  hidden_obs_dim: 16
+  num_iterations: 4
+  include_coords: false
+train:
+  batch_size: 64
+  max_steps: 20
+  learning_rate: 0.001
+  amp_bf16: false
+  grad_checkpointing: false
+inference:
+  device: cpu
+  dtype: float32
+  batch_size: 256
+  dem_compatibility: topology
+triage:
+  enabled: false
+  stage1_iterations: 4
+  confidence_threshold: 2.0

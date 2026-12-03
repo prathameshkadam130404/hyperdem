@@ -1,0 +1,25 @@
+{
+  "hyperdem-session-grounding": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python hooks/session_grounding.py",
+        "timeout": 10
+      }
+    ]
+  },
+  "hyperdem-engineering-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "^(write.*|edit.*|replace.*|multi_replace.*|run_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python hooks/guard_engineering.py",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

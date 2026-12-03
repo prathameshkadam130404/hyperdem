@@ -1,0 +1,29 @@
+name: Experiment or Benchmark Proposal
+description: Propose a controlled experiment, baseline, or Go/No-Go gate evaluation
+title: "[Exp]: "
+labels: ["benchmark", "triage"]
+body:
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: Hypothesis & Target Code Family
+      description: Specify code family (e.g., BB72, LaCross, RSC d=5), noise model, and testable hypothesis.
+    validations:
+      required: true
+  - type: dropdown
+    id: compute_tier
+    attributes:
+      label: Compute Tier
+      options:
+        - CPU Smoke (CI)
+        - Local RTX 4050 (6 GB VRAM)
+        - Multi-GPU / Cluster
+    validations:
+      required: true
+  - type: textarea
+    id: baselines
+    attributes:
+      label: Matched Classical Baselines & Metrics
+      description: Specify exact baselines (e.g., correlated PyMatching, stimbposd) and 95% CI criteria.
+    validations:
+      required: true

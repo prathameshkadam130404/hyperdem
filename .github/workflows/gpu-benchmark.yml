@@ -1,0 +1,38 @@
+name: GPU Benchmarks
+
+on:
+  workflow_dispatch:
+    inputs:
+      config_path:
+        description: "Experiment YAML config path"
+        required: true
+        default: "configs/smoke/rsc_d3_smoke.yaml"
+      gate_id:
+        description: "Go/No-Go Gate ID"
+        required: true
+        default: "M2-G1"
+
+permissions:
+  contents: read
+
+jobs:
+  gpu-bench:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: [self-hosted, gpu, cu128]
+    environment: gpu-runners
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Sync CUDA 12.8 dependencies
+        run: uv sync --locked --extra cu128 --extra baselines --group dev
+
+      - name: Run GPU tests
+        run: uv run pytest -m gpu
+
+      - name: Verify hardware smoke benchmark
+        run: uv run hyperdem verify-ledger

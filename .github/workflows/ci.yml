@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python
+        run: uv python install 3.13
+
+      - name: Sync dependencies (CPU + dev)
+        run: uv sync --locked --extra cpu --extra baselines --group dev
+
+      - name: Ruff lint
+        run: uv run ruff check .
+
+      - name: Ruff format check
+        run: uv run ruff format --check .
+
+      - name: Mypy strict check
+        run: uv run mypy src
+
+      - name: Verify acyclic import DAG
+        run: uv run python scripts/verify_imports_dag.py
+
+      - name: Verify append-only ledger
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            uv run python scripts/verify_ledger.py --base "origin/${{ github.base_ref }}"
+          else
+            uv run python scripts/verify_ledger.py
+          fi
+
+      - name: Check STATE.md freshness
+        run: uv run python scripts/check_state_freshness.py
+
+  test-cpu:
+    needs: quality-gates
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Sync dependencies (CPU + baselines + dev)
+        run: uv sync --locked --python ${{ matrix.python-version }} --extra cpu --extra baselines --group dev
+
+      - name: Run CPU test suite
+        run: uv run pytest -n auto --cov=hyperdem --cov-report=xml

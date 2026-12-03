@@ -1,0 +1,46 @@
+# Virtual environments & local D-drive cache isolation (NEVER commit)
+.venv/
+.cache/
+uv.toml
+.env
+.env.local
+
+# Checkpoints, weights, datasets & large binary artifacts
+checkpoints/
+artifacts/
+runs/
+data/raw/
+data/external/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.b8
+*.01
+*.dem
+
+# Python & tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+site/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
