@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12, <3.14"
 resolution-markers = [
     "(sys_platform == 'linux' and extra != 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128') or (sys_platform == 'win32' and extra != 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')",
@@ -487,12 +487,12 @@ name = "httpx2"
 version = "2.17.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "anyio", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
-    { name = "httpcore2", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
-    { name = "httpx2-jsfetch", marker = "sys_platform == 'emscripten' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
+    { name = "httpx2-jsfetch", marker = "sys_platform == 'emscripten'" },
     { name = "idna" },
-    { name = "truststore", marker = "sys_platform != 'emscripten' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz", hash = "sha256:807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f", size = 106759, upload-time = "2026-11-30T15:51:50.129Z" }
 wheels = [
@@ -516,7 +516,7 @@ dependencies = [
     { name = "click" },
     { name = "filelock" },
     { name = "fsspec" },
-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
     { name = "httpx2" },
     { name = "packaging" },
     { name = "pyyaml" },
@@ -550,7 +550,7 @@ baselines = [
     { name = "stimbposd" },
 ]
 baselines-unix = [
-    { name = "tesseract-decoder", marker = "sys_platform != 'win32' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "tesseract-decoder", marker = "sys_platform != 'win32'" },
 ]
 cpu = [
     { name = "torch", version = "2.15.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(sys_platform == 'darwin' and extra == 'extra-8-hyperdem-cpu') or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
@@ -558,7 +558,7 @@ cpu = [
 ]
 cu128 = [
     { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "(sys_platform == 'linux' and extra == 'extra-8-hyperdem-cu128') or (sys_platform == 'win32' and extra == 'extra-8-hyperdem-cu128') or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
-    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-8-hyperdem-cu128') or (sys_platform == 'linux' and extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128') or (sys_platform == 'win32' and extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "torch", version = "2.15.0", source = { registry = "https://pypi.org/simple" }, marker = "(sys_platform != 'linux' and sys_platform != 'win32' and extra == 'extra-8-hyperdem-cu128') or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
 ]
 hub = [
     { name = "huggingface-hub" },
@@ -956,7 +956,7 @@ version = "1.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "ghp-import" },
     { name = "jinja2" },
     { name = "markdown" },
@@ -1084,7 +1084,7 @@ version = "2.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ast-serialize" },
-    { name = "librt", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "librt", marker = "platform_python_implementation != 'PyPy'" },
     { name = "mypy-extensions" },
     { name = "pathspec" },
     { name = "typing-extensions" },
@@ -1540,7 +1540,7 @@ name = "pytest"
 version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1837,7 +1837,7 @@ wheels = [
 
 [[package]]
 name = "tesseract-decoder"
-version = "0.1.1.dev20261117025421"
+version = "0.1.1.dev20261214041958"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
@@ -1846,16 +1846,16 @@ dependencies = [
     { name = "stim" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e0/17/b45c90538a1c12b6ea24cdee73c216eede6b5106f31a2b8983c564c91791/tesseract_decoder-0.1.1.dev20261117025421-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:f0d93e7aac1273ca96142540ffe79606bf894e21da662f54f87240b3369c8dde", size = 2606220, upload-time = "2026-11-17T03:06:29.298Z" },
-    { url = "https://files.pythonhosted.org/packages/2f/c1/6485149b77efcfa3bd7eba9f0e2740dff280157eac3235ee04f321db0a0d/tesseract_decoder-0.1.1.dev20261117025421-cp312-cp312-manylinux_2_35_aarch64.whl", hash = "sha256:f44078979aef6fbdfad5d1806908a0c12b1cc8b70a406e6e5f789835cfb96d02", size = 3361340, upload-time = "2026-11-17T03:06:31.535Z" },
-    { url = "https://files.pythonhosted.org/packages/8b/a0/3683c8b3e4fadc1ccd446137f109964ce9d07e3609211f4aa5067bd67b2b/tesseract_decoder-0.1.1.dev20261117025421-cp312-cp312-manylinux_2_35_x86_64.whl", hash = "sha256:24764b36bfbd7b5cacf9ea3f601d4141b8bfe6cfd928b83d84964c834e0149e0", size = 3501772, upload-time = "2026-11-17T03:06:33.572Z" },
-    { url = "https://files.pythonhosted.org/packages/43/b3/915551ac8d261d5bc01b5f9eb8ae5893666f61937ab37cda463a2f669fbc/tesseract_decoder-0.1.1.dev20261117025421-cp312-cp312-manylinux_2_39_aarch64.whl", hash = "sha256:9e9e0e72c18700a2e6845c76b0e04fd4eac39bcf26439eb6410c2042f99254a0", size = 3297113, upload-time = "2026-11-17T03:06:35.075Z" },
-    { url = "https://files.pythonhosted.org/packages/f0/72/721d93a1b6b4cf1c718c4ac7de63bc72743095dcca6f2c67b7413a1d8683/tesseract_decoder-0.1.1.dev20261117025421-cp312-cp312-manylinux_2_39_x86_64.whl", hash = "sha256:b2b04376a0c36556d9435a4c66bfeaf2c9671daefe30e3a72f13135251c4006b", size = 3422701, upload-time = "2026-11-17T03:06:36.631Z" },
-    { url = "https://files.pythonhosted.org/packages/a1/be/f76ab72c322d3bfd134f177ae399cae19ba5ae00139ee2ce108a9b3c2d5d/tesseract_decoder-0.1.1.dev20261117025421-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:90a916aa3028399a39601e873d843d13db8cdbd8f988286fc19df344cefafe9f", size = 2608552, upload-time = "2026-11-17T03:06:38.01Z" },
-    { url = "https://files.pythonhosted.org/packages/57/5d/f20d47b6e8682cc237a1848585e81c44b2f928fe5dac411368db2da5e018/tesseract_decoder-0.1.1.dev20261117025421-cp313-cp313-manylinux_2_35_aarch64.whl", hash = "sha256:e633d5f3979f03f0a1e6abd7fce83e51b1aeb6eabd66b97dab82d96dc095ae69", size = 3362134, upload-time = "2026-11-17T03:06:39.426Z" },
-    { url = "https://files.pythonhosted.org/packages/f6/8e/e6c45b92013e9eea4f0b7a265c3979165862a35b00e300ed54efcfc9280d/tesseract_decoder-0.1.1.dev20261117025421-cp313-cp313-manylinux_2_35_x86_64.whl", hash = "sha256:43bc32fb7a198db06566089a8da829ba856d79c3724caff425f311204ee10d48", size = 3502677, upload-time = "2026-11-17T03:06:40.988Z" },
-    { url = "https://files.pythonhosted.org/packages/0a/db/f783729209f5b2bf1b07c3f813e2f47ac0f6d85e9875b8a908eaa6230ce3/tesseract_decoder-0.1.1.dev20261117025421-cp313-cp313-manylinux_2_39_aarch64.whl", hash = "sha256:7d75c99182da9c50a58b7901d74fbf8a8f8ab414546c0dcc51970538086a482d", size = 3298621, upload-time = "2026-11-17T03:06:42.376Z" },
-    { url = "https://files.pythonhosted.org/packages/01/dd/397e14d21ee60cd2aa04f366b5861b39fa4579f1a708a819e1322207f4bb/tesseract_decoder-0.1.1.dev20261117025421-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:60c66c9e86df4128eaa0ca0bb00b5de2b3f76f7ce09fe73119fd43bd3b0b8366", size = 3423940, upload-time = "2026-11-17T03:06:44.019Z" },
+    { url = "https://files.pythonhosted.org/packages/df/e5/48d83ef59b2c0d8b8c480457f05e58c5dbfb3dce453cdc02e70d76e2fdb4/tesseract_decoder-0.1.1.dev20261214041958-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:8b67c5c1d504be07027d3af089fd94cd691ab07486d9c2d7e6c1afde09a7243d", size = 2611849, upload-time = "2026-12-14T04:28:41.5Z" },
+    { url = "https://files.pythonhosted.org/packages/72/11/03a286b2d52614da657adc08b8179417628c4061eda2d7f9e4e46aea2e54/tesseract_decoder-0.1.1.dev20261214041958-cp312-cp312-manylinux_2_35_aarch64.whl", hash = "sha256:f70205791c61d847a09ef015104c9a436a7d00145c0a04273abe0b72bce5c8fd", size = 3364858, upload-time = "2026-12-14T04:28:43.191Z" },
+    { url = "https://files.pythonhosted.org/packages/40/33/539ff1ac9f3133abc33e3b1f556e2d50ab7197fb385f7818d27b55cf5295/tesseract_decoder-0.1.1.dev20261214041958-cp312-cp312-manylinux_2_35_x86_64.whl", hash = "sha256:92e22e09197f92eec761de13a1121a7503c8015e0dfca209c8c5b56d5337e64f", size = 3509327, upload-time = "2026-12-14T04:28:44.947Z" },
+    { url = "https://files.pythonhosted.org/packages/3b/e1/9a541301fa86fc020c0c219740f559086da6e4e9f69718165be7443325c2/tesseract_decoder-0.1.1.dev20261214041958-cp312-cp312-manylinux_2_39_aarch64.whl", hash = "sha256:4dff0218d58be03a77d7b25fa17d5696f95b61a2cb926fec445839dd6faa142c", size = 3303350, upload-time = "2026-12-14T04:28:46.246Z" },
+    { url = "https://files.pythonhosted.org/packages/28/4d/ddb772e8187b81ab209d2be58de2f721ea4d03de81537e2dacce5bd4842b/tesseract_decoder-0.1.1.dev20261214041958-cp312-cp312-manylinux_2_39_x86_64.whl", hash = "sha256:c75d7d019bbc70e7898dcab5fd850771bee0be16e6626d8cc72c69a413d3b4be", size = 3429389, upload-time = "2026-12-14T04:28:47.685Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/9b/12cb2058a90b9b7063af3dc0534dfc94d979cecc6f559e4f408915161a0c/tesseract_decoder-0.1.1.dev20261214041958-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:03ea51d4c8e41b17e603d501e7184b69de1291a181d77e4c8c460d2f9d3da3e2", size = 2615690, upload-time = "2026-12-14T04:28:49.056Z" },
+    { url = "https://files.pythonhosted.org/packages/29/6c/ca1c045d43a1be49cabd750a0f77ce1435772ebc85228f97de2dee486066/tesseract_decoder-0.1.1.dev20261214041958-cp313-cp313-manylinux_2_35_aarch64.whl", hash = "sha256:23aadc740fe6bb9912fd25d9e4d03dbec929b15744908ccc2fe73cf2706ed5d3", size = 3366441, upload-time = "2026-12-14T04:28:50.477Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/bd/f8c212d1c2dd54b228a58013122d1d55f3ce9763282ec7ef837d9f1e8e5b/tesseract_decoder-0.1.1.dev20261214041958-cp313-cp313-manylinux_2_35_x86_64.whl", hash = "sha256:19affe12f857ff320aa5b2095c2b1f42954ff1a4b700f868e658cb827e2bfb24", size = 3510078, upload-time = "2026-12-14T04:28:51.66Z" },
+    { url = "https://files.pythonhosted.org/packages/f4/fe/00ad3171a334daeb9eae2409cb9d7dcca7da9109a10c8f83e116db2a2775/tesseract_decoder-0.1.1.dev20261214041958-cp313-cp313-manylinux_2_39_aarch64.whl", hash = "sha256:789a491cce10287f8d543918dfac24d865f3fd398f944ced5f350b0086e1a7eb", size = 3304012, upload-time = "2026-12-14T04:28:52.811Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/0c/3f1b1e0dc33d7a60ce33654db0f24d3db8f8f8789ce05e494c47ad6d286b/tesseract_decoder-0.1.1.dev20261214041958-cp313-cp313-manylinux_2_39_x86_64.whl", hash = "sha256:9dcac3bd43a5364abbf43f6a7829aafbe23cee2cbf9eb5d8acb222efb2fa19e0", size = 3431348, upload-time = "2026-12-14T04:28:53.904Z" },
 ]
 
 [[package]]
@@ -1975,7 +1975,7 @@ name = "tqdm"
 version = "4.70.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz", hash = "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4", size = 171846, upload-time = "2026-09-11T07:25:16.601Z" }
 wheels = [
@@ -2010,7 +2010,7 @@ version = "0.29.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "annotated-doc" },
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-hyperdem-cpu' and extra == 'extra-8-hyperdem-cu128')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "pydantic" },
     { name = "rich" },
     { name = "shellingham" },
